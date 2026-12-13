@@ -18,7 +18,15 @@
   </header>
 
   <main>
+    <section class="card ar-card">
+      <h2>📏 Régua em realidade aumentada</h2>
+      <p>Aponte a câmera, mire o círculo no ponto inicial e toque em <strong>Marcar ponto</strong>; depois mire no ponto final e marque de novo. Mede <strong>altura, largura, comprimento e profundidade</strong> direto no ambiente, sem precisar de referência — o celular usa o sensor de movimento e a câmera para saber a distância real.</p>
+      <button id="btnAR" class="primary big" disabled>Verificando suporte à RA…</button>
+      <p id="arHint" class="hint"></p>
+    </section>
+
     <section class="card controls">
+      <h2 class="section-title">📷 Medir pela foto (alternativa)</h2>
       <div class="row wrap">
         <button id="btnCamera" class="primary">📷 Abrir câmera</button>
         <button id="btnCapture" disabled>Capturar foto</button>
@@ -96,6 +104,32 @@
   </main>
 
   <footer>Feito por Raphael Miranda · RMSPedro Soluções</footer>
+
+  <div id="arOverlay" hidden>
+    <div class="ar-top">
+      <div id="arStatus">Mire o círculo numa superfície e marque o primeiro ponto.</div>
+      <div id="arLive"></div>
+      <ul id="arList"></ul>
+    </div>
+    <div class="ar-cross">＋</div>
+    <div class="ar-bottom">
+      <select id="arKind" aria-label="Tipo de medida">
+        <option>Largura</option>
+        <option>Altura</option>
+        <option>Comprimento</option>
+        <option>Profundidade</option>
+        <option>Distância</option>
+      </select>
+      <button id="arMark" class="primary">● Marcar ponto</button>
+      <div class="row">
+        <button id="arUndo">↩ Desfazer</button>
+        <button id="arClear">Limpar</button>
+        <button id="arExit">Sair</button>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+  <script type="module" src="ar.js"></script>
 </body>
 </html>
