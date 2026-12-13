@@ -1,0 +1,45 @@
+:root{
+  --bg:#0b1220; --card:#121c30; --card2:#0f1830; --text:#e8eefc; --muted:#9fb0d0;
+  --accent:#22c55e; --accent2:#38bdf8; --danger:#f59e0b; --border:#24365c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.topbar{padding:20px 16px 8px;max-width:860px;margin:0 auto}
+.topbar h1{margin:0;font-size:1.55rem}
+.topbar p{margin:4px 0 0;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 24px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.row{display:flex;gap:10px}
+.wrap{flex-wrap:wrap}
+button,.buttonlike{
+  appearance:none;border:1px solid var(--border);background:var(--card2);color:var(--text);
+  padding:12px 16px;border-radius:12px;font-size:1rem;cursor:pointer;min-height:48px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:#06250f;font-weight:700}
+button:active,.buttonlike:active{transform:scale(.98)}
+.field{display:grid;gap:6px;margin-top:14px;color:var(--muted);font-size:.95rem}
+.grow{flex:1}
+select,input[type=number]{
+  width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card2);color:var(--text);font-size:1rem;min-height:48px;
+}
+.step{margin-top:14px;background:#0a2e1a;border:1px solid #14532d;border-radius:12px;padding:12px;line-height:1.45}
+.controls .row:last-child{margin-top:12px}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#05080f;min-height:300px;touch-action:none}
+.stage img,.stage video{display:block;width:100%;height:auto}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.empty-state{padding:56px 24px;text-align:center;color:var(--muted)}
+.empty-icon{font-size:3rem}
+.point{cursor:grab}
+.result{font-size:1.35rem;font-weight:800;margin:14px 0 0;min-height:1.6em}
+.measure-list{margin:8px 0 0;padding-left:20px;color:var(--muted);line-height:1.7}
+.tips h2{margin-top:0;font-size:1.15rem}
+.tips ol{line-height:1.65;padding-left:22px}
+.warn{color:var(--danger);line-height:1.55}
+footer{text-align:center;color:var(--muted);padding:0 16px 28px;font-size:.9rem}
+@media (max-width:560px){
+  .row button,.row .buttonlike{flex:1 1 42%}
+  .result{font-size:1.2rem}
+}
