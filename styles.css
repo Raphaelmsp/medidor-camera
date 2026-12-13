@@ -43,3 +43,18 @@ footer{text-align:center;color:var(--muted);padding:0 16px 28px;font-size:.9rem}
   .row button,.row .buttonlike{flex:1 1 42%}
   .result{font-size:1.2rem}
 }
+.ar-card h2,.section-title{margin-top:0;font-size:1.2rem}
+.ar-card p{line-height:1.55;color:var(--muted)}
+button.big{width:100%;font-size:1.1rem;padding:16px}
+.hint{font-size:.92rem}
+.ar-canvas{position:fixed;inset:0;z-index:5}
+#arOverlay{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+#arOverlay[hidden]{display:none}
+.ar-top{background:rgba(5,10,20,.72);border-radius:14px;padding:12px 14px;color:#fff;pointer-events:auto}
+#arLive{font-size:1.7rem;font-weight:800;min-height:1.3em}
+#arList{margin:6px 0 0;padding-left:20px;line-height:1.6}
+.ar-cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#38bdf8;font-size:28px;font-weight:300;text-shadow:0 0 6px #000}
+.ar-bottom{display:grid;gap:10px;pointer-events:auto}
+.ar-bottom select{width:100%}
+#arMark{font-size:1.2rem;padding:18px}
+.ar-bottom .row button{flex:1;background:rgba(5,10,20,.8)}
