@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>Medidor pela Câmera</title>
+  <meta name="description" content="Meça centímetros e metros com a câmera do celular usando um objeto de referência.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>📏 Medidor pela Câmera</h1>
+      <p>Meça em cm e metros com um objeto de referência</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <div class="row wrap">
+        <button id="btnCamera" class="primary">📷 Abrir câmera</button>
+        <button id="btnCapture" disabled>Capturar foto</button>
+        <label class="buttonlike" for="fileInput">🖼️ Usar foto</label>
+        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+
+      <label class="field">
+        <span>O que você vai medir?</span>
+        <select id="surfaceSelect">
+          <option value="plane" selected>🧱 Parede, chão ou móvel (superfície plana)</option>
+          <option value="object">📦 Objeto pequeno (mesa, caixa, peça)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Referência de tamanho conhecido</span>
+        <select id="referenceSelect">
+          <option value="21x29.7">Folha A4 — 21 × 29,7 cm</option>
+          <option value="60x60">Piso/azulejo — 60 × 60 cm</option>
+          <option value="45x45">Piso/azulejo — 45 × 45 cm</option>
+          <option value="80x210">Porta padrão — 80 × 210 cm</option>
+          <option value="8.56x5.4">Cartão — 8,56 × 5,40 cm</option>
+          <option value="custom">Outro retângulo conhecido…</option>
+        </select>
+      </label>
+      <div class="row" id="customField" hidden>
+        <label class="field grow">
+          <span>Largura da referência (cm)</span>
+          <input id="customW" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Ex.: 60">
+        </label>
+        <label class="field grow">
+          <span>Altura da referência (cm)</span>
+          <input id="customH" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Ex.: 60">
+        </label>
+      </div>
+
+      <div id="stepBox" class="step" role="status">
+        <strong>Passo 1:</strong> abra a câmera ou escolha uma foto. Coloque a referência ao lado do objeto, no mesmo plano.
+      </div>
+
+      <div class="row wrap">
+        <button id="btnUndo">↩ Desfazer ponto</button>
+        <button id="btnClear">Limpar marcações</button>
+        <button id="btnDownload" disabled>⬇ Baixar foto medida</button>
+      </div>
+    </section>
+
+    <section class="card stage-card">
+      <div id="stage" class="stage empty">
+        <video id="video" playsinline muted hidden></video>
+        <img id="photo" alt="Foto para medição" hidden>
+        <svg id="overlay" hidden></svg>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📐</div>
+          <p>A foto aparece aqui.</p>
+          <small>Dica: fotografe de frente, sem inclinar o celular, com a referência encostada no objeto.</small>
+        </div>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
+      <ul id="measureList" class="measure-list"></ul>
+    </section>
+
+    <section class="card tips">
+      <h2>Como medir certo</h2>
+      <ol>
+        <li><strong>Parede:</strong> cole uma folha A4 na parede (ou use uma porta de 80 × 210 cm como referência). <strong>Chão:</strong> use um piso/azulejo de tamanho conhecido. <strong>Móvel:</strong> folha A4 encostada na frente dele.</li>
+        <li>Tire a foto pegando a referência e toda a área que quer medir.</li>
+        <li>Toque nos <strong>4 cantos</strong> da referência, nesta ordem: superior esquerdo, superior direito, inferior direito, inferior esquerdo. Isso corrige a perspectiva da foto.</li>
+        <li>Toque nos dois extremos do que quer medir — largura da parede, comprimento do cômodo, altura do móvel. Resultado em cm e metros.</li>
+        <li>Arraste os pontos para ajustar. Dá para fazer várias medições na mesma foto.</li>
+      </ol>
+      <p class="warn">⚠️ É uma estimativa por foto, não substitui trena. A referência precisa estar <strong>no mesmo plano</strong> do que será medido (na parede, no chão ou na frente do móvel). Quanto maior a referência em relação à área medida, melhor a precisão — para uma parede inteira, a porta é a melhor referência; a folha A4 serve bem para móveis e trechos menores.</p>
+    </section>
+  </main>
+
+  <footer>Feito por Raphael Miranda · RMSPedro Soluções</footer>
+  <script src="app.js"></script>
+</body>
+</html>
