@@ -2,7 +2,11 @@
 
 App web para medir **paredes, chão, móveis e objetos** em centímetros e metros usando a câmera do celular e uma referência de tamanho conhecido (folha A4, piso/azulejo, porta, cartão ou tamanho personalizado).
 
-## Como funciona
+## Régua em realidade aumentada (modo principal)
+
+No Chrome do Android (aparelho com suporte a RA), toque em **Abrir régua em RA**: aponte a câmera, mire o círculo no ponto inicial e toque em **Marcar ponto**; mire no ponto final e marque de novo. A distância real entre os pontos aparece em cm e metros, com marcas de régua a cada 10 cm ao longo da linha. Escolha o tipo (largura, altura, comprimento, profundidade) antes de marcar — dá para medir várias dimensões na mesma sessão. Não precisa de objeto de referência: o celular usa câmera + sensores de movimento (WebXR/ARCore).
+
+## Como funciona (modo por foto)
 
 **Parede, chão ou móvel (superfície plana)** — modo principal:
 
