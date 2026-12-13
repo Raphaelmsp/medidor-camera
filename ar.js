@@ -99,18 +99,26 @@ function markPoint() {
   rebuild();
 }
 
+// Pré-carrega o three.js assim que a página abre. Se o download acontecesse
+// só no clique, o Chrome poderia descartar o gesto do usuário antes do
+// requestSession e a RA falharia ao abrir.
+const threePromise = import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")
+  .then((m) => { THREE = m; return m; })
+  .catch(() => null);
+
 async function startAR() {
   btnAR.disabled = true;
   btnAR.textContent = "Abrindo câmera RA…";
   try {
-    if (!THREE) {
-      THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
-    }
-    const session = await navigator.xr.requestSession("immersive-ar", {
+    // Pede a sessão RA imediatamente, ainda dentro do gesto do clique.
+    const sessionPromise = navigator.xr.requestSession("immersive-ar", {
       requiredFeatures: ["hit-test"],
       optionalFeatures: ["dom-overlay", "local-floor"],
       domOverlay: { root: overlay },
     });
+    if (!THREE) await threePromise;
+    if (!THREE) throw new Error("não consegui baixar a biblioteca 3D (internet?)");
+    const session = await sessionPromise;
 
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(window.devicePixelRatio);
@@ -178,7 +186,8 @@ async function startAR() {
     overlay.hidden = true;
     btnAR.disabled = false;
     btnAR.textContent = "📏 Abrir régua em RA";
-    arHint.textContent = "Não consegui abrir a RA (" + (err && err.message ? err.message : err) + "). Confira a permissão da câmera e tente de novo, ou use o modo por foto.";
+    const detail = err ? (err.name ? err.name + ": " : "") + (err.message || err) : "erro desconhecido";
+    arHint.textContent = "Não consegui abrir a RA (" + detail + "). Se aparecer pedido de permissão da câmera, aceite. Se persistir, atualize o app \"Google Play Services for AR\" na Play Store e tente de novo.";
   }
 }
 
